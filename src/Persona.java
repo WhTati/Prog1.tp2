@@ -27,17 +27,4 @@ public class Persona {
     public String toString() {
         return nombre + " " + apellido + " (" + edad + " años, Doc: " + documento + ")";
     }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (!(obj instanceof Persona)) return false;
-        Persona p = (Persona) obj;
-        return documento.equals(p.getDocumento());
-    }
-
-    @Override
-    public int hashCode() {
-        return documento.hashCode();
-    }
 }

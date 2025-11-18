@@ -1,29 +1,31 @@
 public class App {
     public static void main(String[] args) {
+        System.out.println("--- Sistema Universitario (Versión Final) ---");
 
-        Estudiante est1 = new Estudiante("Juan", "Perez", 20, "1111", "Ingeniería", 0);
-        Estudiante est2 = new Estudiante("Maria", "Gomez", 22, "2222", "Medicina", 0);
-        Estudiante est3 = new Estudiante("Luis", "Lopez", 21, "3333", "Ingeniería", 0);
-        Estudiante est4 = new Estudiante("Ana", "Martinez", 23, "4444", "Arquitectura", 0);
+        Universidad uni = new Universidad("UTN", "Campus Central");
 
-        Estudiante[] estudiantes = {est1, est2, est3, est4};
-        Universidad uni = new Universidad("UTN", "Av. Siempre Viva 123", estudiantes);
+        uni.agregarEstudiante(new Estudiante("Carlos", "Zavala", 22, "444", "Sistemas", 0));
+        uni.agregarEstudiante(new Estudiante("Ana", "Arrieta", 20, "111", "Química", 0));
+        uni.agregarEstudiante(new Estudiante("Beto", "Benitez", 21, "222", "Física", 0));
 
-        System.out.println("Antes de ordenar:");
-        for (Estudiante e : estudiantes) System.out.println(e);
+        System.out.println("\nListado de estudiantes (Ordenado automáticamente):");
+        uni.mostrarEstudiantes();
 
-        uni.ordenarEstudiantesPorApellido();
-
-        System.out.println("\nDespués de ordenar por apellido:");
-        for (Estudiante e : estudiantes) System.out.println(e);
-
-        // Búsqueda binaria
-        String apellidoBuscado = "Martinez";
-        int indice = Universidad.busquedaBinariaEstudiantes(estudiantes, apellidoBuscado);
-        if (indice != -1) {
-            System.out.println("\nEstudiante encontrado: " + estudiantes[indice]);
+        String buscado = "Benitez";
+        System.out.println("\nBuscando a: " + buscado + " (Binaria con array)...");
+        Estudiante encontrado = uni.busquedaBinariaPorApellido(buscado);
+        
+        if (encontrado != null) {
+            System.out.println("¡Encontrado! " + encontrado.obtenerInformacionCompleta());
+            
+            System.out.println("\nCalculando promedio recursivo...");
+            encontrado.agregarMateria(new Materia("Matemática", "M1", 4, 9.0f));
+            encontrado.agregarMateria(new Materia("Programación", "P1", 4, 8.0f));
+            
+            encontrado.calcularPromedio();
+            System.out.println("Promedio final: " + encontrado.getPromedio());
         } else {
-            System.out.println("\nEstudiante con apellido " + apellidoBuscado + " no encontrado.");
+            System.out.println("No se encontró al estudiante.");
         }
     }
 }

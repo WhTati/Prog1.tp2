@@ -1,15 +1,13 @@
-import java.util.ArrayList;
-
-public class Profesor extends Persona {
+public class Profesor extends Persona implements MiembroUniversidad {
     private String especialidad;
     private int aniosExperiencia;
-    private ArrayList<Materia> materiasAsignadas;
+    private ListaEnlazada<Materia> materiasAsignadas;
 
     public Profesor(String nombre, String apellido, int edad, String documento, String especialidad, int aniosExperiencia) {
         super(nombre, apellido, edad, documento);
         this.especialidad = especialidad;
         this.aniosExperiencia = aniosExperiencia;
-        this.materiasAsignadas = new ArrayList<>();
+        this.materiasAsignadas = new ListaEnlazada<>();
     }
 
     public String getEspecialidad() { return especialidad; }
@@ -20,9 +18,17 @@ public class Profesor extends Persona {
 
     public void asignarMateria(Materia m) {
         if (m != null) {
-            materiasAsignadas.add(m);
+            materiasAsignadas.agregar(m);
             m.setProfesor(this);
         }
+    }
+
+    @Override
+    public String obtenerRol() { return "Docente"; }
+
+    @Override
+    public String obtenerInformacionCompleta() {
+        return "Profesor: " + getNombre() + " " + getApellido() + " - Especialidad: " + especialidad;
     }
 
     @Override
